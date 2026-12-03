@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 8px;
+    font: 16px/1.45 Arial, sans-serif;
+    color: #202020;
+    background: white;
+}
+
+header {
+    padding: 20px 12px;
+    background: #315a39;
+    color: white;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+main {
+    max-width: 580px;
+    margin: 22px auto;
+    padding: 0 12px;
+}
+
+form {
+    max-width: 365px;
+    margin: 0 auto 24px;
+    padding: 18px;
+    border: 1px solid #999;
+    background: #eee;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+form h2, .buttons {
+    text-align: center;
+}
+
+form h2 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 12px 0 4px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 7px;
+    font: inherit;
+}
+
+button {
+    margin-top: 14px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+#dropZone {
+    padding: 10px;
+    border: 1px dashed #708574;
+    background: white;
+}
+
+#dropZone p {
+    margin: 0 0 6px;
+}
+
+#dropZone.dragging {
+    background: #dcebdc;
+}
+
+details {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+summary {
+    cursor: pointer;
+}
+
+code {
+    overflow-wrap: anywhere;
+}
+
+#results {
+    border-top: 1px solid #999;
+}
+
+#total {
+    color: #315a39;
+    font-size: 24px;
+}
+
+#status {
+    text-align: center;
+}
+
+h3 {
+    margin-bottom: 4px;
+    font-size: 16px;
+}

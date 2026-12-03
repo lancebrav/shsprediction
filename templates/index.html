@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SHS Enrollment Forecaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <header>
+        <h1>SHS Enrollment Forecaster</h1>
+        <p>Forecast next school year’s enrollment and check available seats.</p>
+    </header>
+
+    <main>
+        <form id="forecastForm">
+            <h2>Enter school details</h2>
+
+            <label for="mode">Data source</label>
+            <select id="mode" name="mode">
+                <option value="search">Search a Region IV-A public school</option>
+                <option value="upload">Upload my own CSV</option>
+            </select>
+
+            <div id="searchFields">
+                <label for="schoolSearch">School name or ID</label>
+                <input id="schoolSearch" list="schoolList"
+                       placeholder="Type Kaysakat or a school ID" required>
+                <datalist id="schoolList">
+                    {% for school in schools %}
+                    <option value="{{ school.school_name }} ({{ school.school_id }})"
+                            data-id="{{ school.school_id }}"></option>
+                    {% endfor %}
+                </datalist>
+            </div>
+
+            <div id="uploadFields" hidden>
+                <label for="csv">School enrollment CSV</label>
+                <div id="dropZone">
+                    <p>Drop one CSV here or choose a file.</p>
+                    <input id="csv" name="csv" type="file" accept=".csv,text/csv">
+                </div>
+                <details>
+                    <summary>CSV format</summary>
+                    <p>Use one school per file and one row per school year.
+                       Include two consecutive years to run both trained models.</p>
+                    <code>school_id, school_name, school_year, g11_reported, g12_reported</code>
+                    <p>Optional column: <code>available_seats_next_year</code>.</p>
+                </details>
+            </div>
+
+            <label for="seats">Available SHS seats next year (optional)</label>
+            <input id="seats" name="seats" type="number" min="0" step="1"
+                   placeholder="Example: 100">
+
+            <div class="buttons">
+                <button type="submit">Forecast</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+
+        <p id="status" role="status"></p>
+
+        <section id="results" hidden>
+            <h2>Forecast results</h2>
+            <p id="schoolYear"></p>
+            <p id="source"></p>
+            <strong id="total"></strong>
+            <p id="seatResult"></p>
+
+            <h3>How was this calculated?</h3>
+            <p id="explanation"></p>
+
+            <h3>Trained-model comparison</h3>
+            <p id="comparison"></p>
+        </section>
+    </main>
+</body>
+</html>
